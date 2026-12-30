@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nanya Tutors Enugu — Private Tutors On Demand</title>
+  <meta name="description" content="Book vetted private tutors across Enugu for home or online lessons. Simple portals for parents, students, and teachers.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nanya Tutors Enugu — Private Tutors On Demand">
+  <meta property="og:description" content="Request a vetted home or online tutor across Enugu in minutes—and track every lesson from your portal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Nanya Tutors Enugu Home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>Nanya Tutors</span>
+        </a>
+        <span class="city-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          Enugu
+        </span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+        <a href="parent.html" class="nav-link">Parent Portal</a>
+        <a href="teacher.html" class="nav-link">Teacher Portal</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html" class="is-active">Home</a>
+      <a href="parent.html">Parent Portal</a>
+      <a href="teacher.html">Teacher Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          Launching in Enugu State
+        </div>
+        <h1 class="hero-title">Private tutors on demand in Enugu.</h1>
+        <p class="hero-sub">
+          Request a vetted home or online tutor across Enugu in minutes—and track every lesson and progress update from your own portal.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="ctaParentBtn">Join as Parent / Student</button>
+          <button type="button" class="btn btn-outline btn-lg" id="ctaTeacherBtn">Join as Teacher</button>
+        </div>
+        <div class="trust-line">
+          NIN-verified Enugu tutors • Home or online lessons • Clear ₦ upfront pricing
+        </div>
+        <div class="area-chips" aria-label="Enugu neighborhoods covered">
+          <span class="area-chip">GRA Enugu</span>
+          <span class="area-chip">Independence Layout</span>
+          <span class="area-chip">New Haven</span>
+          <span class="area-chip">Trans-Ekulu</span>
+          <span class="area-chip">Uwani</span>
+          <span class="area-chip">Achara Layout</span>
+          <span class="area-chip">Ogui</span>
+          <span class="area-chip">Maryland</span>
+          <span class="area-chip">Abakpa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Portal Overview -->
+    <section class="portals-section" aria-label="Two simple portals">
+      <div class="container portals-grid">
+        <div class="portal-summary-card">
+          <span class="pill pill-brand" style="align-self:flex-start;">Parent / Student Portal</span>
+          <h3>Book fast &amp; track progress</h3>
+          <ul class="portal-summary-list">
+            <li>Request an Enugu home or online tutor in seconds</li>
+            <li>See upfront ₦ price and share a 4-digit Start PIN</li>
+            <li>Follow every lesson and read teacher progress notes</li>
+          </ul>
+          <a href="parent.html" class="btn btn-outline btn-sm" style="align-self:flex-start; margin-top:auto;">Open Parent Portal →</a>
+        </div>
+        <div class="portal-summary-card">
+          <span class="pill pill-live" style="align-self:flex-start;">Teacher Portal</span>
+          <h3>Receive requests &amp; get paid</h3>
+          <ul class="portal-summary-list">
+            <li>Toggle Online/Offline anytime you’re free to teach</li>
+            <li>See Enugu updates and accept nearby lesson requests</li>
+            <li>Log student progress and track your total ₦ earnings</li>
+          </ul>
+          <a href="teacher.html" class="btn btn-outline btn-sm" style="align-self:flex-start; margin-top:auto;">Open Teacher Portal →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Started Form -->
+    <section class="form-section" id="get-started">
+      <div class="container form-shell">
+        <div class="form-shell-head">
+          <h2>Get started with Nanya Tutors</h2>
+          <p>Pick your side to create your profile and open your Enugu portal.</p>
+        </div>
+
+        <div class="card card-elevated">
+          <div class="return-banner hidden" id="returningBanner"></div>
+          <div class="role-tabs" role="tablist" aria-label="Account type">
+            <button type="button" class="role-tab is-active" role="tab" aria-selected="true" id="tabParent" data-role="parent">
+              Parent / Student
+            </button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" id="tabTeacher" data-role="teacher">
+              Teacher
+            </button>
+          </div>
+
+          <!-- Parent / Student Form -->
+          <form id="parentSignupForm" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pName">Parent / Guardian name *</label>
+                <input class="input" id="pName" name="name" type="text" required placeholder="e.g. Mrs. Ngozi Umeh">
+              </div>
+              <div class="field">
+                <label class="field-label" for="pPhone">Phone / WhatsApp *</label>
+                <input class="input" id="pPhone" name="phone" type="tel" required placeholder="0803 123 4567">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pArea">Enugu area *</label>
+                <select class="select" id="pArea" name="area" required></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pStudentName">Student name *</label>
+                <input class="input" id="pStudentName" name="studentName" type="text" required placeholder="e.g. Chinedu">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pLevel">Student level *</label>
+                <select class="select" id="pLevel" name="studentLevel" required></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pSubject">Subject needed *</label>
+                <select class="select" id="pSubject" name="subject" required></select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pMode">Lesson format</label>
+                <select class="select" id="pMode" name="mode">
+                  <option value="in-person">In-Person at Home (Enugu)</option>
+                  <option value="online">Live Online</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pNote">First lesson note (optional)</label>
+                <input class="input" id="pNote" name="note" type="text" placeholder="e.g. WAEC Maths revision">
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="pAutoRequest" checked>
+              <span>Also post my first tutor request right away so Enugu teachers can see it</span>
+            </label>
+
+            <div class="form-error hidden" id="parentFormError" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Continue to Parent Portal →</button>
+            <p class="form-footer-note">
+              Already signed up? <a href="parent.html">Open Parent Portal</a>
+            </p>
+          </form>
+
+          <!-- Teacher Form -->
+          <form id="teacherSignupForm" class="hidden" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="tName">Full name *</label>
+                <input class="input" id="tName" name="name" type="text" required placeholder="e.g. Kenechukwu Obi">
+              </div>
+              <div class="field">
+                <label class="field-label" for="tPhone">Phone / WhatsApp *</label>
+                <input class="input" id="tPhone" name="phone" type="tel" required placeholder="0809 441 7720">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="tArea">Enugu area *</label>
+                <select class="select" id="tArea" name="area" required></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="tPrimarySubject">Primary subject *</label>
+                <select class="select" id="tPrimarySubject" name="primarySubject" required></select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="tExtraSubjects">Other subjects (optional)</label>
+                <input class="input" id="tExtraSubjects" name="extraSubjects" type="text" placeholder="e.g. Physics, Further Maths">
+              </div>
+              <div class="field">
+                <label class="field-label" for="tMode">Teaching mode *</label>
+                <select class="select" id="tMode" name="mode" required>
+                  <option value="Both In-Person & Online">Both In-Person &amp; Online</option>
+                  <option value="In-Person Only">In-Person Only</option>
+                  <option value="Online Only">Online Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="tRate">Hourly rate (₦) *</label>
+                <input class="input" id="tRate" name="hourlyRate" type="number" min="2500" max="25000" step="500" value="5500" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="tQual">Highest qualification *</label>
+                <input class="input" id="tQual" name="qualification" type="text" required placeholder="e.g. B.Sc Mathematics, UNN">
+              </div>
+            </div>
+
+            <div class="form-error hidden" id="teacherFormError" role="alert"></div>
+
+            <button type="submit" class="btn btn-dark btn-lg btn-block">Continue to Teacher Portal →</button>
+            <p class="form-footer-note">
+              Already signed up? <a href="teacher.html">Open Teacher Portal</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Nanya Tutors • Enugu</strong><br>
+        <span>Serving GRA, Independence Layout, New Haven, Trans-Ekulu, Uwani, Achara Layout, Ogui, Maryland &amp; Abakpa.</span>
+      </div>
+      <div class="footer-links">
+        <a href="parent.html">Parent Portal</a>
+        <a href="teacher.html">Teacher Portal</a>
+        <button type="button" class="footer-reset-btn" id="resetDemoBtn">Reset demo data</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

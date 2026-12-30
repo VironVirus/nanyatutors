@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal — Nanya Tutors Enugu</title>
+  <meta name="description" content="See updates, accept Enugu tutor requests, track your lessons, and log student progress.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teacher Portal — Nanya Tutors Enugu">
+  <meta property="og:description" content="See Enugu updates, accept nearby tutor requests, and track earnings and student progress.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Nanya Tutors Enugu Home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>Nanya Tutors</span>
+        </a>
+        <span class="city-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          Enugu
+        </span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="parent.html" class="nav-link">Parent Portal</a>
+        <a href="teacher.html" class="nav-link is-active" aria-current="page">Teacher Portal</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="parent.html">Parent Portal</a>
+      <a href="teacher.html" class="is-active">Teacher Portal</a>
+    </nav>
+  </header>
+
+  <main class="portal-page">
+    <div class="container">
+      <!-- Shown when teacher hasn't signed up yet -->
+      <div class="demo-banner hidden" id="teacherDemoBanner">
+        <div>
+          <div class="demo-banner-title">No teacher profile saved yet</div>
+          <div class="demo-banner-text">Sign up on the Home page, or load our demo Enugu teacher profile to accept requests right away.</div>
+        </div>
+        <div class="demo-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="loadDemoTeacherBtn">Load Demo Enugu Teacher</button>
+          <a href="index.html#teacher" class="btn btn-outline btn-sm">Sign up on Home</a>
+        </div>
+      </div>
+
+      <!-- Portal Header -->
+      <div class="portal-head">
+        <div>
+          <h1 class="portal-title" id="teacherGreeting">Teacher Portal</h1>
+          <div class="portal-meta" id="teacherMeta">
+            <span class="pill pill-brand">Enugu</span>
+            <span>Incoming requests, updates &amp; student progress</span>
+          </div>
+        </div>
+        <div class="portal-head-actions">
+          <button type="button" class="status-toggle is-online" id="onlineToggleBtn" aria-pressed="true">
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span id="onlineToggleLabel">Online — Receiving Enugu requests</span>
+          </button>
+          <a href="index.html#teacher" class="btn btn-outline btn-sm">Edit Profile</a>
+          <a href="parent.html" class="btn btn-dark btn-sm">Parent Portal →</a>
+        </div>
+      </div>
+
+      <!-- 3 Teacher Metrics -->
+      <section class="metrics-grid" aria-label="Teacher summary">
+        <div class="metric-card">
+          <span class="metric-label">Open Requests</span>
+          <span class="metric-value" id="metricOpen">0</span>
+          <span class="metric-sub">Available across Enugu now</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Lessons Completed</span>
+          <span class="metric-value" id="metricDone">0</span>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="teacherMilestoneBar" style="width: 0%;"></div>
+          </div>
+          <span class="metric-sub" id="teacherMilestoneSub">Milestone: 10 lessons</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Total Earnings</span>
+          <span class="metric-value" id="metricEarnings">₦0</span>
+          <span class="metric-sub">85% tuition + 100% transport</span>
+        </div>
+      </section>
+
+      <!-- Workspace -->
+      <div class="workspace-grid">
+        <!-- Left: Updates Feed -->
+        <section class="card">
+          <div class="section-heading">
+            <h2>Updates</h2>
+            <span class="pill pill-brand">Enugu Live</span>
+          </div>
+          <div id="teacherUpdatesList"></div>
+        </section>
+
+        <!-- Right: Incoming Requests + My Lessons -->
+        <div>
+          <section>
+            <div class="section-heading">
+              <h2>Incoming Tutor Requests</h2>
+              <span class="pill pill-amber" id="openReqBadge">0 open</span>
+            </div>
+            <div id="offlineNotice" class="demo-banner hidden" style="margin-bottom:14px;">
+              <div>
+                <div class="demo-banner-title">You are currently offline</div>
+                <div class="demo-banner-text">New Enugu requests are paused. Switch back Online above to accept students.</div>
+              </div>
+            </div>
+            <div class="stack-list" id="incomingRequestsList"></div>
+          </section>
+
+          <section class="portal-section-spacer">
+            <div class="section-heading">
+              <h2>My Lessons &amp; Progress</h2>
+              <span class="pill pill-muted" id="myLessonsBadge">0 lessons</span>
+            </div>
+            <div class="stack-list" id="myLessonsList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Nanya Tutors • Enugu</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="parent.html">Parent Portal</a>
+        <button type="button" class="footer-reset-btn" id="resetDemoBtn">Reset demo data</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

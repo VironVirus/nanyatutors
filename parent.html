@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Portal — Nanya Tutors Enugu</title>
+  <meta name="description" content="Request tutors in Enugu, follow lesson status live, and track your child's learning progress.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Parent Portal — Nanya Tutors Enugu">
+  <meta property="og:description" content="Request vetted tutors across Enugu and track every lesson and progress update.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Nanya Tutors Enugu Home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>Nanya Tutors</span>
+        </a>
+        <span class="city-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          Enugu
+        </span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="parent.html" class="nav-link is-active" aria-current="page">Parent Portal</a>
+        <a href="teacher.html" class="nav-link">Teacher Portal</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="parent.html" class="is-active">Parent Portal</a>
+      <a href="teacher.html">Teacher Portal</a>
+    </nav>
+  </header>
+
+  <main class="portal-page">
+    <div class="container">
+      <!-- Shown when parent hasn't signed up yet -->
+      <div class="demo-banner hidden" id="parentDemoBanner">
+        <div>
+          <div class="demo-banner-title">No parent profile saved yet</div>
+          <div class="demo-banner-text">Sign up on the Home page, or load our demo Enugu parent account to explore right away.</div>
+        </div>
+        <div class="demo-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="loadDemoParentBtn">Load Demo Parent Account</button>
+          <a href="index.html#get-started" class="btn btn-outline btn-sm">Sign up on Home</a>
+        </div>
+      </div>
+
+      <!-- Portal Header -->
+      <div class="portal-head">
+        <div>
+          <h1 class="portal-title" id="parentGreeting">Parent / Student Portal</h1>
+          <div class="portal-meta" id="parentMeta">
+            <span class="pill pill-brand">Enugu</span>
+            <span>Request tutors and track lesson progress</span>
+          </div>
+        </div>
+        <div class="portal-head-actions">
+          <a href="index.html#get-started" class="btn btn-outline btn-sm">Edit Profile</a>
+          <a href="teacher.html" class="btn btn-dark btn-sm">Teacher Portal →</a>
+        </div>
+      </div>
+
+      <!-- 3 Progress Metrics -->
+      <section class="metrics-grid" aria-label="Parent progress summary">
+        <div class="metric-card">
+          <span class="metric-label">Active Requests</span>
+          <span class="metric-value" id="metricActive">0</span>
+          <span class="metric-sub">Waiting, matched, or in progress</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Completed Lessons</span>
+          <span class="metric-value" id="metricCompleted">0</span>
+          <span class="metric-sub">Tracked sessions in Enugu</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Learning Progress</span>
+          <span class="metric-value" id="metricProgress">0%</span>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="metricProgressBar" style="width: 0%;"></div>
+          </div>
+          <span class="metric-sub" id="metricProgressSub">Target: 5 completed lessons</span>
+        </div>
+      </section>
+
+      <!-- Workspace -->
+      <div class="workspace-grid">
+        <!-- Left: Request a Tutor -->
+        <section class="card">
+          <div class="section-heading">
+            <h2>Request a Tutor in Enugu</h2>
+          </div>
+
+          <form id="newRequestForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="reqSubject">Subject</label>
+              <select class="select" id="reqSubject" name="subject"></select>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Format</span>
+              <div class="chip-group" role="group" aria-label="Lesson format">
+                <button type="button" class="chip is-active" data-req-mode="in-person">In-Person (Home)</button>
+                <button type="button" class="chip" data-req-mode="online">Live Online</button>
+              </div>
+            </div>
+
+            <div id="inPersonFields">
+              <div class="field">
+                <label class="field-label" for="reqArea">Enugu neighborhood</label>
+                <select class="select" id="reqArea" name="area"></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reqAddress">Street / landmark</label>
+                <input class="input" id="reqAddress" name="address" type="text" placeholder="e.g. Plot 12 Independence Layout">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">When</span>
+              <div class="chip-group" role="group" aria-label="Lesson timing">
+                <button type="button" class="chip is-active" data-req-when="now">Now (Instant)</button>
+                <button type="button" class="chip" data-req-when="later">Schedule Later</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2 hidden" id="reqScheduleFields">
+              <div class="field">
+                <label class="field-label" for="reqDate">Date</label>
+                <input class="input" id="reqDate" type="date">
+              </div>
+              <div class="field">
+                <label class="field-label" for="reqTime">Time</label>
+                <input class="input" id="reqTime" type="time" value="16:00">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Duration</span>
+              <div class="chip-group" role="group" aria-label="Lesson duration">
+                <button type="button" class="chip is-active" data-req-duration="1">1 hr</button>
+                <button type="button" class="chip" data-req-duration="1.5">1.5 hrs</button>
+                <button type="button" class="chip" data-req-duration="2">2 hrs</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="reqTopic">Lesson topic / goal</label>
+              <textarea class="textarea" id="reqTopic" placeholder="e.g. Simultaneous equations &amp; WAEC past questions"></textarea>
+            </div>
+
+            <div class="price-box" id="reqPriceBox" aria-live="polite"></div>
+
+            <div class="form-error hidden" id="reqFormError" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Send Tutor Request</button>
+          </form>
+        </section>
+
+        <!-- Right: My Requests & Live Status -->
+        <div>
+          <section>
+            <div class="section-heading">
+              <h2>My Requests &amp; Live Status</h2>
+              <span class="pill pill-muted" id="requestsCountPill">0 total</span>
+            </div>
+            <div class="stack-list" id="parentRequestsList"></div>
+          </section>
+
+          <section class="portal-section-spacer card" id="progress-updates">
+            <div class="section-heading">
+              <h2>Student Progress Updates</h2>
+              <span class="pill pill-live" id="progressLogCountPill">0 logged</span>
+            </div>
+            <div class="stack-list" id="parentProgressList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Nanya Tutors • Enugu</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="teacher.html">Teacher Portal</a>
+        <button type="button" class="footer-reset-btn" id="resetDemoBtn">Reset demo data</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js"></script>
+  <script src="parent.js"></script>
+</body>
+</html>
